@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Tsung-I Tsai — Digital Business Card</title>
+<meta name="description" content="Tsung-I Tsai — Principal Scientist, AI × Bio | Antibody Discovery, Protein Engineering & IND-Enabling Development.">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface2: #1e1e1e;
+  --border: #2a2a2a;
+  --text: #e8e8e8;
+  --text-muted: #888;
+  --accent: #4ade80;
+  --accent-dim: #22c55e33;
+  --accent-bright: #86efac;
+  --blue: #60a5fa;
+  --orange: #fb923c;
+  --purple: #c084fc;
+  --red: #f87171;
+  --yellow: #fbbf24;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 0 60px;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+/* --- HERO --- */
+.hero { text-align: center; padding: 48px 20px 32px; }
+.hero-photo {
+  width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--accent-dim); margin-bottom: 16px;
+}
+.hero h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+.hero .subtitle { font-size: 15px; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+.hero .tagline { font-size: 14px; color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5; }
+
+/* --- SECTION LABELS --- */
+.section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted); margin: 28px 0 12px; padding-left: 2px;
+}
+
+/* --- STATS --- */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 8px; }
+@media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px; text-align: center;
+}
+.stat-card .number { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.stat-card .label { font-size: 11px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+.green { color: var(--accent); }
+.blue  { color: var(--blue); }
+.purple{ color: var(--purple); }
+.orange{ color: var(--orange); }
+
+/* --- CREDENTIAL PILLS --- */
+.cred-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; justify-content: center; }
+.cred-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 8px; font-size: 12px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+.cred-pill .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* --- LINK CARDS --- */
+.link-card {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 18px; margin-bottom: 10px;
+  text-decoration: none; color: var(--text); transition: border-color 0.2s, background 0.2s;
+}
+.link-card:hover, .link-card:active { border-color: var(--accent); background: var(--surface2); }
+.link-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.link-label { font-size: 15px; font-weight: 600; }
+.link-desc { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+/* --- CV SNAPSHOT --- */
+.cv-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 10px; }
+.cv-section h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--accent-bright); }
+.cv-entry { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.cv-entry:last-child { border-bottom: none; }
+.cv-role  { font-size: 14px; font-weight: 600; }
+.cv-org   { font-size: 13px; color: var(--accent); }
+.cv-dates { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+.cv-detail{ font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
+
+/* --- PUBLICATIONS --- */
+.pub-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.5; }
+.pub-item:last-child { border-bottom: none; }
+.pub-journal { font-weight: 600; color: var(--blue); }
+.pub-year    { color: var(--text-muted); font-size: 12px; }
+
+/* --- FOOTER --- */
+.footer { text-align: center; padding: 36px 20px 20px; font-size: 12px; color: var(--text-muted); }
+.footer a { color: var(--accent); text-decoration: none; }
+
+/* --- RESPONSIVE GRIDS --- */
+.link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.link-grid .link-card { margin-bottom: 0; }
+.cv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.cv-grid .cv-section { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .link-grid { grid-template-columns: 1fr; }
+  .cv-grid   { grid-template-columns: 1fr; }
+  .container { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:12px;">Digital Business Card</div>
+  <!-- 📸 Replace the src below with your actual headshot URL -->
+  <img src="https://ui-avatars.com/api/?name=TI+Tsai&size=220&background=1e1e1e&color=4ade80&bold=true&length=2" alt="Tsung-I Tsai" class="hero-photo">
+  <h1>Tsung-I Tsai, PhD</h1>
+  <div class="subtitle">Principal Scientist – AI × Bio | Protein Designer</div>
+  <div class="tagline">
+    Leading antibody discovery, characterization, and developability — from early-stage research to IND-enabling packages.
+    Bridging rigorous wet-lab protein engineering with computational AI tools to accelerate therapeutic development.
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===================== QUICK STATS ===================== -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="number green">10+</div>
+      <div class="label">Years Protein Engineering</div>
+    </div>
+    <div class="stat-card">
+      <div class="number blue">18+</div>
+      <div class="label">Publications (JACS, PNAS)</div>
+    </div>
+    <div class="stat-card">
+      <div class="number purple">9 mo</div>
+      <div class="label">Scratch-to-IND (COVID-19)</div>
+    </div>
+    <div class="stat-card">
+      <div class="number orange">3+</div>
+      <div class="label">Ab Modality Platforms</div>
+    </div>
+  </div>
+
+  <!-- ===================== CREDENTIALS ===================== -->
+  <div class="cred-list">
+    <div class="cred-pill"><span class="dot" style="background:var(--accent);"></span>PhD, National Taiwan University</div>
+    <div class="cred-pill"><span class="dot" style="background:var(--blue);"></span>Principal Scientist</div>
+    <div class="cred-pill"><span class="dot" style="background:var(--purple);"></span>AI × Bio Integration</div>
+    <div class="cred-pill"><span class="dot" style="background:var(--orange);"></span>IND-Enabling Experience</div>
+    <div class="cred-pill"><span class="dot" style="background:var(--yellow);"></span>Glycan Engineering Pioneer</div>
+  </div>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="section-label">Get in Touch</div>
+  <div class="link-grid">
+    <!-- 📧 Replace with your actual email -->
+    <a class="link-card" href="mailto:titsai1978@gmail.com">
+      <div class="link-icon" style="background:var(--accent-dim);">✉️</div>
+      <div>
+        <div class="link-label">titsai1978@gmail.com</div>
+        <div class="link-desc">Open to collaborations &amp; opportunities</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.linkedin.com/in/tsungitsai/" target="_blank">
+      <div class="link-icon" style="background:#3b82f622;">💼</div>
+      <div>
+        <div class="link-label">LinkedIn</div>
+        <div class="link-desc">tsungitsai — 1,164 followers</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://orcid.org/0000-0002-8355-6017" target="_blank">
+      <div class="link-icon" style="background:#a855f722;">🎓</div>
+      <div>
+        <div class="link-label">ORCID</div>
+        <div class="link-desc">0000-0002-8355-6017 — Full publication record</div>
+      </div>
+    </a>
+    <!-- 🐙 Replace with your actual GitHub username -->
+    <a class="link-card" href="https://github.com/yourusername" target="_blank">
+      <div class="link-icon" style="background:#6366f122;">🐙</div>
+      <div>
+        <div class="link-label">GitHub</div>
+        <div class="link-desc">Bioinformatics tools &amp; analysis pipelines</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- ===================== PORTFOLIO TOOLS ===================== -->
+  <!-- 🔧 Add your Streamlit apps / interactive tools / GitHub repos below -->
+  <div class="section-label">Interactive Tools &amp; Projects</div>
+  <div class="link-grid">
+    <a class="link-card" href="#" target="_blank">
+      <div class="link-icon" style="background:var(--accent-dim);">🧬</div>
+      <div>
+        <div class="link-label">Antibody Screening Dashboard</div>
+        <div class="link-desc">Streamlit app — replace href with your deployment URL</div>
+      </div>
+    </a>
+    <a class="link-card" href="#" target="_blank">
+      <div class="link-icon" style="background:#60a5fa22;">🔬</div>
+      <div>
+        <div class="link-label">B Cell / scRNA-seq Analysis Tool</div>
+        <div class="link-desc">Single-cell sequencing pipeline — replace with your URL</div>
+      </div>
+    </a>
+    <a class="link-card" href="#" target="_blank">
+      <div class="link-icon" style="background:#c084fc22;">📊</div>
+      <div>
+        <div class="link-label">FACS / Flow Cytometry Dashboard</div>
+        <div class="link-desc">Interactive gating &amp; sorting app — replace with your URL</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://github.com/yourusername" target="_blank">
+      <div class="link-icon" style="background:#fb923c22;">💾</div>
+      <div>
+        <div class="link-label">All Open-Source Tools</div>
+        <div class="link-desc">Notebooks, pipelines, and bioinformatics repos on GitHub</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- ===================== CV SNAPSHOT ===================== -->
+  <div class="section-label">CV Snapshot</div>
+  <div class="cv-grid">
+
+    <!-- EXPERIENCE -->
+    <div class="cv-section">
+      <h3>Experience</h3>
+      <div class="cv-entry">
+        <div class="cv-role">Principal Scientist, Antibody Sciences</div>
+        <div class="cv-org">Immunome, Inc.</div>
+        <div class="cv-dates">June 2024 – Present · Bothell, WA</div>
+        <div class="cv-detail">Leading antibody discovery, characterization, and developability — driving programs from target identification through IND-enabling packages. Integrating AI-assisted protein design with rigorous biophysical characterization workflows.</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-role">Sr. Scientist, Protein Engineer</div>
+        <div class="cv-org">Sound Biologics</div>
+        <div class="cv-dates">March 2022 – June 2024 · Bothell, WA</div>
+        <div class="cv-detail">Led end-to-end development of a novel Proximity Inducing Cis-Targeting Bispecific Antibody. Directed Immune Modulating ADC program from antibody screening through lead clone validation. Pioneered in vitro Reporter Cell Assay Systems (positive &amp; negative selection) for high-throughput immune modulation screening.</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-role">Protein Engineer – Scientist I → II</div>
+        <div class="cv-org">SystImmune</div>
+        <div class="cv-dates">January 2019 – February 2022 · Redmond, WA</div>
+        <div class="cv-detail">Project leader for COVID-19 therapeutic SI-F019: scratch to IND submission in 9 months. Developed high-titer CHO expression technology (g/L scale, 2-week turnaround). Led Protein Purification &amp; Characterization (Octet) team. Rational T cell-engaging multispecific antibody design. Built R/Shiny automated data-processing pipelines.</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-role">Research Scientist</div>
+        <div class="cv-org">The Scripps Research Institute</div>
+        <div class="cv-dates">August 2014 – December 2018 · La Jolla, CA</div>
+        <div class="cv-detail">Designed bottom-up chemoenzymatic routes for diverse N-glycan synthesis at scale. Applied CRISPR-Cas9 for N-glycan metabolic pathway re-engineering in HEK293 cells. Delivered large gene clusters via transposon delivery. Produced glycan arrays for HIV-1 broadly neutralizing antibody profiling.</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-role">Research Assistant</div>
+        <div class="cv-org">Academia Sinica</div>
+        <div class="cv-dates">January 2006 – August 2008 · Taipei, Taiwan</div>
+        <div class="cv-detail">Ultra high-throughput screening (uHTS). Designed assay systems for AP-1 transcription factor antagonists and influenza neuraminidase inhibitors.</div>
+      </div>
+    </div>
+
+    <!-- PUBLICATIONS -->
+    <div class="cv-section">
+      <h3>Publications</h3>
+      <div class="pub-item">
+        <a href="https://pubs.acs.org/doi/abs/10.1021/jacs.9b01991" target="_blank" style="color:var(--blue);text-decoration:none;"><span class="pub-journal">JACS</span></a>
+        <span class="pub-year">2019</span> — Synthesis of Sialidase-Resistant Oligosaccharides and Antibody Engineering for Enhanced Stability
+      </div>
+      <div class="pub-item">
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4806563/" target="_blank" style="color:var(--blue);text-decoration:none;"><span class="pub-journal">Chem. Biol.</span></a>
+        <span class="pub-year">2016</span> — Modular Synthesis of N-Glycans and Arrays for HIV-1 Broadly Neutralizing Antibody Profiling
+      </div>
+      <div class="pub-item">
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4553773/" target="_blank" style="color:var(--blue);text-decoration:none;"><span class="pub-journal">Chem. Biol.</span></a>
+        <span class="pub-year">2015</span> — Common Glycan Structure on IgG for ADCC &amp; CDC Enhancement
+        <em style="color:var(--accent);"> (antibody Fc glycoengineering)</em>
+      </div>
+      <div class="pub-item">
+        <span class="pub-journal">JACS</span>
+        <span class="pub-year">2014</span> — Immunogenicity of Globo H Analogues — Cancer Vaccine Development
+        <em style="color:var(--accent);"> (licensed; Phase III clinical trials)</em>
+      </div>
+      <div class="pub-item">
+        <span class="pub-journal">JACS</span>
+        <span class="pub-year">2013</span> — Convergent Synthesis of Bi-/Tri-/Tetra-Antennary N-Glycans and HIV-1 Antigenicity
+      </div>
+      <div class="pub-item">
+        <span class="pub-journal">PNAS</span>
+        <span class="pub-year">2013</span> — Cell-Permeable Probe for Identification and Imaging of Sialidases
+        <em style="color:var(--accent);"> (110:2466–71)</em>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="cv-section">
+      <h3>Education</h3>
+      <div class="cv-entry">
+        <div class="cv-role">PhD, Chemistry / Glycobiology</div>
+        <div class="cv-org">National Taiwan University</div>
+        <div class="cv-dates">c. 2008 – 2014</div>
+        <div class="cv-detail">Thesis: Enzyme-based approaches to carbohydrate synthesis, hydrolysis, and remodeling. Developed scalable methodology for Globo H &amp; SSEA4 breast cancer vaccine candidates (OBI Pharma collaboration; Phase III trials). Discovered novel antibody de-fucosylation enzyme for ADCC enhancement (licensed to CHO Pharma, 6586.TT).</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-role">Master's, Biochemical Engineering</div>
+        <div class="cv-org">National Chiao Tung University</div>
+        <div class="cv-dates">2002 – 2004</div>
+        <div class="cv-detail">Thesis: Structure–activity relationship of human haptoglobin; antioxidant properties characterized via recombinant protein from E. coli and transfected CHO-K1 cells.</div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="cv-section">
+      <h3>Skills</h3>
+      <div class="cv-detail" style="padding:4px 0;">
+        <strong style="color:var(--accent-bright);">Protein Engineering &amp; Antibody</strong><br>
+        IgG Engineering · Bispecific Ab Development · ADC Development · Fc Engineering (ADCC/CDC) ·
+        Glycan Engineering · CHO High-Titer Expression (g/L) · Protein Purification · ELISA · BLI/Octet · SPR · SEC-HPLC
+      </div>
+      <div class="cv-detail" style="padding:8px 0;">
+        <strong style="color:var(--blue);">Molecular &amp; Cell Biology</strong><br>
+        CRISPR-Cas9 · Metabolic Pathway Re-engineering · Mammalian Cell Culture · Transposon Gene Delivery ·
+        uHTS Screening · Flow Cytometry · Reporter Cell Assay Systems
+      </div>
+      <div class="cv-detail" style="padding:8px 0;">
+        <strong style="color:var(--purple);">Computational &amp; AI × Bio</strong><br>
+        Python · R / Shiny / RMarkdown · SQL · Bioinformatics · NGS Analysis · LLM/AI Tools ·
+        Streamlit · Plotly · Git / GitHub · Automated Data Pipelines
+      </div>
+      <div class="cv-detail" style="padding:8px 0;">
+        <strong style="color:var(--orange);">Project &amp; Team Leadership</strong><br>
+        Team Lead · IND Submission (Regulatory) · CRO / CMO Management · Project Management ·
+        Cross-functional Collaboration
+      </div>
+    </div>
+
+  </div><!-- /cv-grid -->
+
+  <!-- DOWNLOAD CV -->
+  <!-- 📄 Replace href with your actual PDF CV link -->
+  <a class="link-card" href="#" target="_blank" style="margin-top:16px;border-color:var(--accent);background:var(--accent-dim);">
+    <div class="link-icon" style="background:var(--accent-dim);">📄</div>
+    <div>
+      <div class="link-label" style="color:var(--accent);">Download Full CV (PDF)</div>
+      <div class="link-desc">Complete academic &amp; industry CV — replace href with your PDF link</div>
+    </div>
+  </a>
+
+  <div class="footer">
+    Tsung-I Tsai · March 2026<br>
+    <!-- Replace with your actual email -->
+    <a href="mailto:titsai1978@gmail.com">titsai1978@gmail.com</a>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
